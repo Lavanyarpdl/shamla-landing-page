@@ -1,4 +1,1 @@
-{"name":"shamla-landing-vue","private":true,"type":"module",
-"scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},
-"dependencies":{"vue":"^3.5.12","@fontsource-variable/inter":"^5.1.0","@fontsource-variable/geist-mono":"^5.1.0"},
-"devDependencies":{"vite":"^5.4.10","@vitejs/plugin-vue":"^5.1.4"}}
+{"name":"shamla-landing-vue","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build && vite build --ssr src/entry-server.js --outDir dist-ssr && node prerender.js","preview":"vite preview"},"dependencies":{"@fontsource-variable/geist-mono":"^5.1.0","@fontsource-variable/inter":"^5.1.0","vue":"^3.5.12"},"devDependencies":{"@vitejs/plugin-vue":"^5.1.4","vite":"^5.4.10"}}

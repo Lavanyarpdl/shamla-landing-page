@@ -1,0 +1,77 @@
+# Shamlatech AI
+
+> Shamlatech AI is an AI development company with offices in Dubai (UAE) and Elkridge, Maryland (USA). Since 2015, we have delivered 550+ AI and software projects—building AI agents, generative AI applications, AI assistants, and custom machine learning models on top of the business systems companies already run, with initial deployments typically taking 8 to 12 weeks.
+
+## Key Facts
+
+- **Company**: Shamlatech AI (the AI arm of Shamlatech)
+- **Founded**: 2015 (10+ years building software)
+- **Offices**: Dubai, UAE & Elkridge, Maryland, USA
+- **Experience**: 550+ AI projects delivered for global clients across the USA, UAE, GCC, and beyond
+- **Clutch Rating**: 4.9 / 5 stars from 14 verified reviews
+- **Typical Timeline**: 2-week AI readiness assessment; first working version live in 8 to 12 weeks
+- **Pricing**:
+  - AI readiness assessment: Free
+  - Proofs of concept: From $8,000
+  - General projects: From $10,000
+  - First production build: From $25,000
+  - Dedicated AI team: From $3,500/month per engineer
+- **Ownership**: Clients own the custom code, models, and project deliverables covered by agreement (third-party model/API licences may differ).
+- **Contact Email**: prakash@shamlatech.com
+- **USA Phone**: +1 (814) 788-4294
+
+## Homepage Sections
+
+- [AI Development Company · USA and Dubai](https://ai.shamlatech.com/#top): Overview of Shamlatech AI's layered approach—adding AI agents, assistants, and custom models on top of existing ERP, CRM, HR, data, and workflows.
+- [The ShamlaTech Story](https://ai.shamlatech.com/#story): How ShamlaTech assesses software, teams, and workflows before designing custom AI solutions.
+- [Where AI Meets Everyday Business](https://ai.shamlatech.com/#industries): Industry applications across GCC retail, US financial services, UAE healthcare, US logistics, and Dubai real estate.
+- [AI Terms, Made Simple](https://ai.shamlatech.com/#terms): Plain-language glossary of AI agent, LLM, RAG, fine-tuning, MLOps, and AI hallucination.
+- [FAQ](https://ai.shamlatech.com/#faq): Answers to 12 common questions about AI development, timelines, costs, data privacy, ownership, and deployment.
+- [Get Started](https://ai.shamlatech.com/#contact): Free 30-minute consultation lead enquiry form sent directly to prakash@shamlatech.com.
+
+## Core AI Services
+
+- **AI Agent Development**: Autonomous agents that plan, call business tools, execute multi-step workflows, and hand off to humans when needed.
+- **Generative AI & Custom LLM Development**: Content, code, document summarisation, and RAG knowledge systems built on OpenAI, Anthropic Claude, Google Gemini, Meta Llama, and Mistral.
+- **AI Copilot & Chatbot Development**: Embedded assistants wired directly into ERP, CRM, HR, websites, and internal tools.
+- **Machine Learning, Computer Vision & NLP**: Predictive analytics, forecasting, inspection, search, and document intelligence.
+- **AI Consulting, Integration & Governance**: Readiness assessments, data pipelines, access controls, activity logs, and approval workflows.
+
+## Industries Served
+
+- Retail & e-commerce (including across the GCC)
+- Banking, finance & insurance (including US financial services)
+- Healthcare & life sciences (including in the UAE)
+- Logistics & supply chain (including US businesses)
+- Real estate & construction (including Dubai)
+- Manufacturing, education, automotive, jewellery, and government
+
+## AI Glossary
+
+- **AI agent**: Software that can handle tasks, follow steps and use tools to get work done with less manual input.
+- **Large language model (LLM)**: An AI model that can understand everyday language, answer questions, write content and summarise information.
+- **RAG (Retrieval-Augmented Generation)**: A way to connect AI to your business documents so it answers questions using your own information.
+- **Fine-tuning**: Further training an AI model to make it better at a particular task or familiar with your industry's language.
+- **MLOps**: The process of monitoring, maintaining and improving AI models after they go live.
+- **AI hallucination**: When AI gives an answer that sounds convincing but contains incorrect or made-up information.
+
+## Frequently Asked Questions
+
+- **What does an AI development company actually do?** ShamlaTech builds AI agents, chatbots, machine learning systems, and custom AI software connected to your existing tools and workflows.
+- **How long does an AI project take?** A first working version usually takes 8 to 12 weeks after a two-week assessment.
+- **Do we need to replace our current software?** No. ShamlaTech integrates AI directly with CRMs, ERPs, databases, websites, and internal business apps.
+- **What does AI development cost?** The AI readiness assessment is free. Proofs of concept start at $8,000, and production builds start at $25,000.
+- **Where is our data stored, and who can see it?** In your chosen cloud region or on your own servers, with private data sources and controlled access.
+- **What happens if the AI gets something wrong?** Responses are tested, guardrails and limits are enforced, outputs are logged, and human approval can be required for sensitive decisions.
+- **Do we own what you build?** Yes, custom code, models, and deliverables covered by your agreement belong to the client.
+- **Can you work with our in-house engineers?** Yes, ShamlaTech collaborates directly with client developer teams and hands over full code and documentation.
+- **Can AI work with our own company data?** Yes, using RAG and internal knowledge integrations with source references.
+- **Will AI replace our employees?** AI handles repetitive tasks and speeds up processing so teams can focus on customers and human judgement.
+- **Which AI models do you use?** OpenAI, Anthropic, Google Gemini, and open-source models (such as Meta Llama and Mistral), chosen based on accuracy, cost, and data residency needs.
+- **Can you build AI that runs on our own servers?** Yes, private cloud and on-premises deployments are supported.
+
+## Machine-Readable Resources
+
+- [Homepage](https://ai.shamlatech.com/)
+- [Sitemap](https://ai.shamlatech.com/sitemap.xml)
+- [Robots](https://ai.shamlatech.com/robots.txt)

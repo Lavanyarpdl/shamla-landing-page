@@ -1,54 +1,75 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue';
-import { industries } from '../data';
+import { facts, industries } from '../data';
 import { useScroll } from '../useScroll';
 
-const words = "At ShamlaTech, an artificial intelligence development company, we understand how a business works before we start building AI around it. We check the software it runs, the people who actually use it, the processes that keep things moving. That's where we find opportunities for AI for our clients. Our team builds agents, generative AI applications and machine learning solutions around those real needs, turning ideas into custom AI development solutions people use every day.".split(' ');
-const facts = [['Founded', '2015', '10+ years building software'], ['Offices', 'Dubai & Elkridge', 'UAE and Maryland, USA'], ['Projects from', '$10K', ''], ['Rated on Clutch', '4.9 ★★★★★', 'From 14 verified reviews']];
-const challenges = [
-  ['Getting your data ready for AI', 'AI needs good data to work well. But in most businesses, information is spread across databases, spreadsheets, documents and different apps. Getting everything ready can take more work than expected.', 'We connect your data sources, build the necessary pipelines and prepare your information for the project so that AI can work with it.'],
-  ['Making AI part of everyday work', "A useful AI tool can still go unnoticed if people have to open another app to use it. Your team already has its own way of working, and adding AI shouldn't make everyday tasks harder.", 'We build AI agents and assistants into the software your team already uses, so they can get things done without changing their usual workflow.'],
-  ['Keeping AI secure and accountable', 'Businesses need to know what their AI systems can access, how they make decisions and when they take action. Without the right controls, getting an AI project approved and trusted can be difficult.', 'We build in access controls, activity logs and approval steps where needed, giving your team visibility into how AI works and control over what it can do.'],
+const words =
+  "At ShamlaTech, an artificial intelligence development company, we understand how a business works before we start building AI around it. We check the software it runs, the people who actually use it, the processes that keep things moving. That's where we find opportunities for AI for our clients. Our team builds agents, generative AI applications and machine learning solutions around those real needs, turning ideas into custom AI development solutions people use every day.".split(
+    ' ',
+  );
+
+const icons = [
+  ['#6f9bff', 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M9 3v4M15 3v4'],
+  ['#5ec8ff', 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'],
+  ['#a78bfa', 'M3.5 12.5v-8h8l9 9-8 8zM8 8v.1'],
+  ['#fbbf24', 'm12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'],
 ];
+const tones = ['#6f9bff', '#a78bfa', '#5ec8ff', '#4ade80', '#fbbf24'];
+
 const { el: text, progress: read } = useScroll(0.85, 0.55);
-const { el: pin, progress } = useScroll(0, 1);
-const track = ref(null);
-const shift = ref(0);
-watchEffect(() => {
-  const list = track.value;
-  if (!list) return;
-  shift.value = innerWidth >= 1024 ? progress.value * Math.max(0, list.scrollWidth - list.parentElement.clientWidth * 0.9) : 0;
-});
-const active = computed(() => Math.min(2, Math.floor(progress.value * 3)));
 </script>
 <template>
-  <section id="story" class="wrap section story">
+  <section id="story" class="wrap section story" aria-labelledby="story-title">
     <div class="bar-left">
-      <p class="label kick">The Shamlatech story</p>
-      <h2 class="small" v-reveal>Good AI starts with understanding the business.</h2>
-      <p ref="text" class="words"><span v-for="(w, i) in words" :key="i" :style="{ opacity: i / words.length <= read ? 1 : 0.2 }">{{ w }} </span></p>
+      <p class="label eyebrow">The ShamlaTech story</p>
+      <h2 id="story-title" class="small" v-reveal>Good AI starts with understanding the business.</h2>
+      <p ref="text" class="words">
+        <span v-for="(w, i) in words" :key="i" :style="{ opacity: !read || i / words.length <= read ? 1 : 0.16 }">{{ w + ' ' }}</span>
+      </p>
     </div>
-    <aside v-reveal>
-      <p class="label kick">At a glance</p>
-      <dl class="glance"><div v-for="[term, value, extra] in facts" :key="term"><dt class="label">{{ term }}</dt><dd><strong>{{ value }}</strong>{{ extra }}</dd></div></dl>
+    <aside class="panel-glance" v-reveal aria-label="Shamlatech AI at a glance">
+      <p class="label eyebrow">At a glance</p>
+      <dl class="glance">
+        <div v-for="([term, value, extra], i) in facts" :key="term" :style="{ '--tone': icons[i][0] }">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons[i][1]" /></svg>
+          <dt class="label">{{ term }}</dt>
+          <dd>
+            <strong>{{ value.split(' ★')[0] }} <b v-if="value.includes('★')" aria-label="5 stars">★★★★★</b></strong>
+            <span v-if="extra">{{ extra }}</span>
+          </dd>
+        </div>
+      </dl>
     </aside>
   </section>
-  <div class="wrap"><p class="label kick">Where AI meets everyday business</p><h3>AI built for the way businesses actually work.</h3></div>
-  <div class="ticker"><ul><li v-for="(t, i) in [...industries, ...industries]" :key="i" :aria-hidden="i >= industries.length">{{ t }}</li></ul></div>
-  <section id="challenges" class="wrap section">
-      <p class="label kick">What gets in the way</p>
-      <h2 class="small">Every business has its own AI challenges.<br>We know how to tackle them.</h2>
-      <p class="lead">We've seen projects run into trouble for reasons that have very little to do with the AI itself. The data isn't in good shape, people struggle to use the new tools, or the security team has questions nobody thought to ask early on.</p>
-    <div ref="pin" class="pin">
-    <div class="hold">
-      <ol ref="track" class="cards" :style="{ transform: `translateX(${-shift}px)` }">
-        <li v-for="([title, problem, fix], i) in challenges" :key="title" class="card" :class="{ on: active === i }">
-          <b class="num">0{{ i + 1 }}</b><h3>{{ title }}</h3><p>{{ problem }}</p>
-          <div class="fix"><p class="label">✓ How we handle it</p><p>{{ fix }}</p></div>
-        </li>
-      </ol>
+
+  <section id="industries" class="section" aria-labelledby="industries-title">
+    <div class="wrap">
+      <p class="label eyebrow">Where AI meets everyday business</p>
+      <h2 id="industries-title" class="small">AI built for the way businesses actually work.</h2>
     </div>
+    <div class="ticker">
+      <ul>
+        <li v-for="(t, i) in [...industries, ...industries]" :key="i" :style="{ '--tone': tones[i % 5] }" :aria-hidden="i >= industries.length">
+          {{ t }}
+        </li>
+      </ul>
     </div>
   </section>
-  <div class="wrap"><p class="banner" v-reveal>We work through these requirements from the start, so they’re part of the project rather than problems to deal with later.</p></div>
 </template>
+<style scoped>
+.story { align-items: start; }
+.eyebrow { color: var(--accent); margin-bottom: 1.25rem; }
+.story h2 { font-size: clamp(1.875rem, 1.2rem + 2vw, 3rem); line-height: 1.1; }
+.words { font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); line-height: 1.45; }
+.panel-glance { padding: 1.75rem; border: 1px solid #174bff59; border-radius: 1.25rem; background: radial-gradient(120% 80% at 100% 0, #174bff38, transparent 60%), #03050abf; box-shadow: 0 0 48px #174bff2e; backdrop-filter: blur(12px); }
+.glance { gap: .75rem; padding: 0; border: 0; background: none; box-shadow: none; }
+.glance > div { display: flex; flex-direction: column; gap: .35rem; min-height: 13rem; padding: 1.1rem; border-radius: .9rem; background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 10%, transparent), #ffffff05 70%); }
+.glance > div:hover { border-color: var(--tone); }
+.glance svg { box-sizing: content-box; width: 1.15rem; height: 1.15rem; margin-bottom: .9rem; padding: .55rem; border-radius: .6rem; background: color-mix(in srgb, var(--tone) 14%, transparent); fill: none; stroke: var(--tone); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.glance dt { letter-spacing: .12em; font-size: .6875rem; color: var(--muted); }
+.glance strong { font-size: clamp(1.375rem, 1.1rem + .9vw, 2rem); letter-spacing: -.03em; line-height: 1.1; }
+.glance b { font-size: .8rem; color: #fbbf24; }
+.glance dd span { display: block; margin-top: .4rem; font-size: .8125rem; line-height: 1.4; color: var(--text2); }
+#industries h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); }
+.ticker ul { padding-block: 2px; }
+.ticker li { font-size: clamp(.9375rem, .9rem + .3vw, 1.125rem); border-color: color-mix(in srgb, var(--tone) 55%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 38%, transparent), color-mix(in srgb, var(--tone) 12%, transparent)), #03050a99; }
+</style>
