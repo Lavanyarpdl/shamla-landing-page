@@ -1,7 +1,7 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 
 // 0 → 1 as the element scrolls from `start` to `end` (fractions of viewport height)
-export function useScroll(start = 0, end = 1) {
+export function useScroll(start = 0, end = 1, enabled = true) {
   const el = ref(null);
   const progress = ref(0);
   let rafId = 0;
@@ -12,7 +12,8 @@ export function useScroll(start = 0, end = 1) {
     const r = el.value.getBoundingClientRect();
     const from = window.innerHeight * start;
     const span = from + r.height - window.innerHeight * end;
-    progress.value = Math.min(1, Math.max(0, (from - r.top) / (span || 1)));
+    const next = Math.min(1, Math.max(0, (from - r.top) / (span || 1)));
+    if (next !== progress.value) progress.value = next;
   };
 
   const schedule = () => {
@@ -20,12 +21,14 @@ export function useScroll(start = 0, end = 1) {
   };
 
   onMounted(() => {
+    if (!enabled) return;
     schedule();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
   });
 
   onUnmounted(() => {
+    if (!enabled) return;
     if (rafId) window.cancelAnimationFrame(rafId);
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', schedule);

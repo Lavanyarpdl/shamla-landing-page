@@ -1,7 +1,5 @@
 <script setup>
 import ScrubText from './ScrubText.vue';
-const poster = '/images/home/core-poster.webp';
-const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const layers = [
   ['Business software', 'ERP, CRM, HR', '#6f9bff', 'M12 4 3 9l9 5 9-5-9-5ZM3 14l9 5 9-5'],
   ['Data & documents', 'Files, knowledge, databases', '#a78bfa', 'M5 6c0-4 14-4 14 0s-14 4-14 0v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0'],

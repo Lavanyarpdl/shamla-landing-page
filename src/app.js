@@ -5,29 +5,50 @@ const prefersReducedMotion =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const delays = new WeakMap();
+let sharedObserver = null;
+
+function getObserver() {
+  if (sharedObserver) return sharedObserver;
+  sharedObserver = new IntersectionObserver(
+    (entries) => {
+      const vh = window.innerHeight;
+      for (const entry of entries) {
+        const el = entry.target;
+        const alreadyHidden = el.classList.contains('reveal');
+        if (entry.isIntersecting) {
+          if (alreadyHidden) el.classList.add('in');
+          sharedObserver.unobserve(el);
+          continue;
+        }
+        if (!alreadyHidden) {
+          if (entry.boundingClientRect.top < vh) {
+            // Already above the fold on initial load — leave pre-rendered content visible
+            sharedObserver.unobserve(el);
+          } else {
+            const delay = delays.get(el) || 0;
+            if (delay) el.style.transitionDelay = `${delay}ms`;
+            el.classList.add('reveal');
+          }
+        }
+      }
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -20px 0px' },
+  );
+  return sharedObserver;
+}
+
 const reveal = {
   mounted(el, { value = 0 }) {
-    // already on screen: leave the pre-rendered content visible
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.classList.add('reveal');
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      el.classList.add('in');
-      return;
-    }
-    el.style.transitionDelay = `${value}ms`;
-    el._io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('in');
-          el._io.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' },
-    );
-    el._io.observe(el);
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') return;
+    delays.set(el, value);
+    getObserver().observe(el);
   },
   getSSRProps: () => ({}),
-  unmounted: (el) => el._io?.disconnect(),
+  unmounted: (el) => {
+    delays.delete(el);
+    sharedObserver?.unobserve(el);
+  },
 };
 
 // hydrate pre-rendered HTML in production, plain mount in dev

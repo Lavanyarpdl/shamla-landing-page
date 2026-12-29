@@ -72,4 +72,5 @@ const { el: text, progress: read } = useScroll(0.85, 0.55);
 #industries h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); }
 .ticker ul { padding-block: 2px; }
 .ticker li { font-size: clamp(.9375rem, .9rem + .3vw, 1.125rem); border-color: color-mix(in srgb, var(--tone) 55%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 38%, transparent), color-mix(in srgb, var(--tone) 12%, transparent)), #03050a99; }
+@media (max-width: 40rem) { .panel-glance { backdrop-filter: none; -webkit-backdrop-filter: none; } }
 </style>
